@@ -1,0 +1,28 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.10.2' }
+      - name: organizar pastas
+        run: |
+          J=src/main/java/com/ragnarok/fx
+          R=src/main/resources
+          A=$R/assets/ragnarokfx
+          mkdir -p $J $R/META-INF $A/lang $A/textures/gui $A/textures/mob_effect
+          if [ -f RagnarokMod.java ]; then
+            mv *.java $J/
+            mv logo.png $A/textures/gui/
+            mv *.png $A/textures/mob_effect/
+            mv en_us.json pt_br.json $A/lang/
+            mv neoforge.mods.toml $R/META-INF/
+            mv pack.mcmeta $R/
+          fi
+      - run: gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: { name: ragnarokfx-jar, path: build/libs/*.jar }
