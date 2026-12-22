@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="ragnarokfx"
+version="1.0.0"
+displayName="Ragnarok FX"
+description="Efeitos de tela e de status para RP"
